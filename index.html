@@ -64,7 +64,11 @@ a{color:var(--brand2)}
 .profile-id h1{margin:0;font-size:clamp(24px,5vw,34px);line-height:1.12}
 .profile-id .tagline{color:var(--muted);margin:5px 0 0;font-size:15px}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.meta span{background:var(--chip);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.meta span{background:var(--chip);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;
+  display:inline-flex;align-items:center;gap:6px}
+.meta .mini{border:none;background:transparent;cursor:pointer;font-size:13px;padding:2px;min-height:24px}
+button.stat{text-align:left;cursor:pointer;font:inherit;color:inherit;width:100%}
+.stat .go{display:block;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--brand2)}
 .logo-wrap{position:relative;flex:none;margin-top:-59px;z-index:3}
 .logo-wrap .logo{margin-top:0}
 .logo-overlay{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);display:flex;gap:5px;z-index:4}
@@ -486,10 +490,16 @@ function renderProfile(){
   $("pName").textContent=p.name;
   $("pTagline").textContent=p.tagline;
   $("pMeta").innerHTML =
-    (p.timing?'<span>🕐 '+esc(p.timing)+"</span>":"") +
-    (p.phone?'<span>📞 '+esc(p.phone)+"</span>":"") +
-    '<span>👥 '+state.students.length+" students</span>" +
-    '<span>📚 '+state.batches.length+" batches</span>";
+    (p.timing?'<span>🕐 '+esc(p.timing)
+      +' <button class="mini" data-meta-edit="eTiming" type="button" title="Edit timing" aria-label="Edit timing">✏️</button>'
+      +'<button class="mini" data-meta-del="timing" type="button" title="Delete timing" aria-label="Delete timing">🗑</button></span>':"") +
+    (p.phone?'<span>📞 '+esc(p.phone)
+      +' <button class="mini" data-meta-edit="ePhone" type="button" title="Edit phone" aria-label="Edit phone">✏️</button>'
+      +'<button class="mini" data-meta-del="phone" type="button" title="Delete phone" aria-label="Delete phone">🗑</button></span>':"") +
+    '<span>👥 '+state.students.length+' students'
+      +' <button class="mini" data-goto-tab="students" type="button" title="Edit or delete students" aria-label="Edit or delete students">✏️🗑</button></span>' +
+    '<span>📚 '+state.batches.length+' batches'
+      +' <button class="mini" data-goto-tab="schedule" type="button" title="Edit or delete batches" aria-label="Edit or delete batches">✏️🗑</button></span>';
   var logo=$("logo");
   var logoSrc = (p.logo==="none") ? "" : (p.logo || DEFAULT_LOGO);
   logo.innerHTML = logoSrc ? '<img src="'+logoSrc+'" alt="Coaching logo">' : esc(initials(p.name));
@@ -517,10 +527,10 @@ function renderProfile(){
   $("eName").value=p.name; $("eTagline").value=p.tagline;
   $("eTiming").value=p.timing; $("ePhone").value=p.phone;
   $("stats").innerHTML =
-    '<div class="stat"><b>'+state.students.length+'</b><small>Students</small></div>'+
-    '<div class="stat"><b>'+state.batches.length+'</b><small>Batches</small></div>'+
-    '<div class="stat"><b>'+state.schedule.length+'</b><small>Classes / week</small></div>'+
-    '<div class="stat"><b>'+Object.keys(state.attendance).length+'</b><small>Attendance days saved</small></div>';
+    '<button class="stat" data-goto-tab="students" type="button"><b>'+state.students.length+'</b><small>Students</small><span class="go">✏️ Edit / 🗑 Delete →</span></button>'+
+    '<button class="stat" data-goto-tab="schedule" type="button"><b>'+state.batches.length+'</b><small>Batches</small><span class="go">✏️ Edit / 🗑 Delete →</span></button>'+
+    '<button class="stat" data-goto-tab="schedule" type="button"><b>'+state.schedule.length+'</b><small>Classes / week</small><span class="go">✏️ Edit / 🗑 Delete →</span></button>'+
+    '<button class="stat" data-goto-tab="attendance" type="button"><b>'+Object.keys(state.attendance).length+'</b><small>Attendance days saved</small><span class="go">✏️ Edit / 🗑 Delete →</span></button>';
 }
 
 /* ---------- Render: students ---------- */
@@ -864,6 +874,32 @@ document.addEventListener("click",function(e){
 });
 
 /* Tabs */
+function gotoTab(name){
+  document.querySelectorAll(".tab").forEach(function(t){
+    t.setAttribute("aria-selected", t.dataset.tab===name ? "true" : "false"); });
+  ["students","schedule","attendance"].forEach(function(n){ $("tab-"+n).hidden = n!==name; });
+  $("tab-"+name).scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.addEventListener("click",function(e){
+  var g=e.target.closest("[data-goto-tab]");
+  if(g){ gotoTab(g.dataset.gotoTab); return; }
+  var me=e.target.closest("[data-meta-edit]");
+  if(me){
+    var ed=$("editor"); ed.hidden=false;
+    ed.scrollIntoView({behavior:"smooth",block:"start"});
+    var field=$(me.dataset.metaEdit);
+    setTimeout(function(){ field.focus(); field.select(); },350);
+    return;
+  }
+  var md=e.target.closest("[data-meta-del]");
+  if(md){
+    var key=md.dataset.metaDel;
+    openConfirm("Delete "+key+"?","The "+key+" will be removed from the header. You can add it again from Edit name.",
+      "Delete",function(){
+        state.profile[key]=""; save(); renderAll(); toast(key==="timing"?"Timing deleted.":"Phone deleted.");
+      });
+  }
+});
 document.querySelectorAll(".tab").forEach(function(tab){
   tab.addEventListener("click",function(){
     document.querySelectorAll(".tab").forEach(function(t){ t.setAttribute("aria-selected","false"); });
