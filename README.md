@@ -3,10 +3,11 @@ By Shahida Studio
 
 Try the system free before you buy the full kit.
 
-**[Tap here to run the free trial live](https://muse.ai/s/tuition-coaching-trial-xpxe7k5kxsxvdxr3/jgI9qSLjc4DYJpjEw0RVkonbejOLsjLvm5mEuebHBLM)** — no download needed.
+**[Tap here to run the free trial live](https://classkliyeid-glitch.github.io/tuition-coaching-system-trial/)** — no download, no login needed.
 
 ## In this trial
 - Facebook-style coaching header (cover, logo, name, timing, teachers) — editable, upload your own logo and cover
+- Cover size: **1600 × 600 px** · Logo size: **800 × 800 px** — make yours in Canva, upload it on the cover and see how your page looks
 - Students and batches with weekly schedule
 - Attendance marking
 - Sample data so you can see how it works
