@@ -206,6 +206,7 @@ section[hidden]{display:none}
       </div>
       <div class="profile-id">
         <h1 id="pName">Green Valley Coaching</h1>
+        <button class="btn secondary small" id="editNameBtn" type="button" style="margin-top:6px">✏️ Edit coaching name, timing &amp; phone</button>
         <p class="tagline" id="pTagline"></p>
         <div class="meta" id="pMeta"></div>
       </div>
@@ -499,7 +500,11 @@ function renderProfile(){
   }
   $("teacherCards").innerHTML = p.teachers.map(function(t){
     return '<div class="teacher"><b>'+esc(t.name)+"</b><small>"+esc(t.subject)+
-      (t.phone?" · 📞 "+esc(t.phone):"")+"</small></div>";
+      (t.phone?" · 📞 "+esc(t.phone):"")+"</small>"
+      +'<div class="row-actions" style="margin-top:8px">'
+      +'<button class="btn secondary small" data-edit-teacher="'+t.id+'" type="button">✏️ Edit</button>'
+      +'<button class="btn danger small" data-del-teacher="'+t.id+'" type="button">🗑 Delete</button>'
+      +"</div></div>";
   }).join("") || '<div class="teacher"><small>No teachers added yet — open the editor to add one.</small></div>';
   $("teacherList").innerHTML = p.teachers.map(function(t){
     return '<div class="list-row"><div class="who"><b>'+esc(t.name)+"</b><small>"+esc(t.subject)+
@@ -685,6 +690,11 @@ function readImage(file, maxSize, cb){
 }
 
 /* ---------- Events ---------- */
+$("editNameBtn").addEventListener("click",function(){
+  var ed=$("editor"); ed.hidden=false;
+  ed.scrollIntoView({behavior:"smooth",block:"start"});
+  setTimeout(function(){ $("eName").focus(); $("eName").select(); },350);
+});
 $("toggleEditor").addEventListener("click",function(){
   var ed=$("editor"); ed.hidden=!ed.hidden;
   if(!ed.hidden) ed.scrollIntoView({behavior:"smooth",block:"start"});
@@ -712,8 +722,23 @@ function deleteLogo(){
 }
 $("removeLogo").addEventListener("click",deleteLogo);
 $("logoDeleteBtn").addEventListener("click",deleteLogo);
-$("logoUploadBtn").addEventListener("click",function(){ $("eLogoFile").click(); });
-$("logoUploadBtn2").addEventListener("click",function(){ $("eLogoFile").click(); });
+function pickImage(maxSize,cb){
+  var input=document.createElement("input");
+  input.type="file"; input.accept="image/*"; input.style.display="none";
+  document.body.appendChild(input);
+  input.addEventListener("change",function(){
+    var file=input.files&&input.files[0];
+    if(file) readImage(file,maxSize,cb);
+    input.remove();
+  });
+  input.click();
+}
+function uploadLogo(){ pickImage(800,function(data){
+  state.profile.logo=data; save(); renderProfile(); toast("Logo updated. Looks like your own page now!"); }); }
+function uploadCover(){ pickImage(1600,function(data){
+  state.profile.cover=data; save(); renderProfile(); toast("Cover photo updated."); }); }
+$("logoUploadBtn").addEventListener("click",uploadLogo);
+$("logoUploadBtn2").addEventListener("click",uploadLogo);
 $("logoDeleteBtn2").addEventListener("click",deleteLogo);
 $("logoEditBtn2").addEventListener("click",function(){
   var ed=$("editor"); ed.hidden=false;
@@ -729,7 +754,7 @@ function deleteCover(){
 }
 $("removeCover").addEventListener("click",deleteCover);
 $("coverDeleteBtn").addEventListener("click",deleteCover);
-$("coverUploadBtn").addEventListener("click",function(){ $("eCoverFile").click(); });
+$("coverUploadBtn").addEventListener("click",uploadCover);
 $("coverEditBtn").addEventListener("click",function(){
   var ed=$("editor"); ed.hidden=false;
   ed.scrollIntoView({behavior:"smooth",block:"start"});
