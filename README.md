@@ -3,6 +3,8 @@ By Shahida Studio
 
 Try the system free before you buy the full kit.
 
+**[Tap here to run the free trial live](https://muse.ai/s/tuition-coaching-trial-xpxe7k5kxsxvdxr3/jgI9qSLjc4DYJpjEw0RVkonbejOLsjLvm5mEuebHBLM)** — no download needed.
+
 ## In this trial
 - Facebook-style coaching header (cover, logo, name, timing, teachers) — editable, upload your own logo and cover
 - Students and batches with weekly schedule
