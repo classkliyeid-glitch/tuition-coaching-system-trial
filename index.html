@@ -218,6 +218,8 @@ section[hidden]{display:none}
       <button class="btn danger small" id="logoDeleteBtn" type="button">🗑 Delete</button>
     </div>
     <div class="teachers" id="teacherCards"></div>
+    <div style="margin-top:10px"><button class="btn secondary small" id="addTeacher2" type="button">+ Add teacher</button>
+    <span class="hint" style="margin-left:6px">More teachers? Add as many as you like — new cards appear below in the next row.</span></div>
     <div class="profile-actions">
       <button class="btn" id="toggleEditor" type="button">✏️ Edit name, logo &amp; cover</button>
       <button class="btn secondary" id="downloadTrial" type="button">⬇ Download this free trial file</button>
@@ -498,16 +500,16 @@ function renderProfile(){
     var img=document.createElement("img"); img.src=coverSrc; img.alt="Cover photo";
     cover.insertBefore(img, cover.firstChild);
   }
-  $("teacherCards").innerHTML = p.teachers.map(function(t){
-    return '<div class="teacher"><b>'+esc(t.name)+"</b><small>"+esc(t.subject)+
+  $("teacherCards").innerHTML = p.teachers.map(function(t,i){
+    return '<div class="teacher"><b>'+(i+1)+". "+esc(t.name)+"</b><small>"+esc(t.subject)+
       (t.phone?" · 📞 "+esc(t.phone):"")+"</small>"
       +'<div class="row-actions" style="margin-top:8px">'
       +'<button class="btn secondary small" data-edit-teacher="'+t.id+'" type="button">✏️ Edit</button>'
       +'<button class="btn danger small" data-del-teacher="'+t.id+'" type="button">🗑 Delete</button>'
       +"</div></div>";
   }).join("") || '<div class="teacher"><small>No teachers added yet — open the editor to add one.</small></div>';
-  $("teacherList").innerHTML = p.teachers.map(function(t){
-    return '<div class="list-row"><div class="who"><b>'+esc(t.name)+"</b><small>"+esc(t.subject)+
+  $("teacherList").innerHTML = p.teachers.map(function(t,i){
+    return '<div class="list-row"><div class="who"><b>'+(i+1)+". "+esc(t.name)+"</b><small>"+esc(t.subject)+
       (t.phone?" · "+esc(t.phone):"")+'</small></div><div class="row-actions">'+
       '<button class="btn secondary small" data-edit-teacher="'+t.id+'" type="button">Edit</button>'+
       '<button class="btn danger small" data-del-teacher="'+t.id+'" type="button">Delete</button></div></div>';
@@ -530,8 +532,8 @@ function renderStudents(){
     return (!bf || s.batchId===bf) &&
       (!q || s.name.toLowerCase().indexOf(q)>-1 || String(s.roll).toLowerCase().indexOf(q)>-1);
   });
-  $("studentList").innerHTML = list.map(function(s){
-    return '<div class="list-row"><div class="who"><b>'+esc(s.name)+'</b><small>Roll '+esc(s.roll||"—")+
+  $("studentList").innerHTML = list.map(function(s,i){
+    return '<div class="list-row"><div class="who"><b>'+(i+1)+". "+esc(s.name)+'</b><small>Roll '+esc(s.roll||"—")+
       " · "+esc(s.cls)+" · "+esc(batchName(s.batchId))+(s.phone?" · 📞 "+esc(s.phone):"")+
       '</small></div><div class="row-actions">'+
       '<button class="btn secondary small" data-edit-student="'+s.id+'" type="button">Edit</button>'+
@@ -645,12 +647,12 @@ function renderAttendance(){
   });
   $("attSummary").innerHTML='<span class="p">Present: '+p+'</span><span class="a">Absent: '+a+
     '</span><span class="l">Late: '+l+'</span><span>Not marked: '+(list.length-p-a-l)+"</span>";
-  $("attList").innerHTML = list.map(function(s){
+  $("attList").innerHTML = list.map(function(s,i){
     var cur=rec[s.id]||"";
     function btn(val,label,cls){
       return '<button type="button" data-mark="'+s.id+":"+val+'" class="'+(cur===val?cls:"")+'" aria-pressed="'+(cur===val)+'">'+label+"</button>";
     }
-    return '<div class="list-row"><div class="who"><b>'+esc(s.name)+'</b><small>Roll '+esc(s.roll||"—")+
+    return '<div class="list-row"><div class="who"><b>'+(i+1)+". "+esc(s.name)+'</b><small>Roll '+esc(s.roll||"—")+
       " · "+esc(s.cls)+" · "+esc(batchName(s.batchId))+'</small></div><div class="mark">'+
       btn("present","Present","on-p")+btn("absent","Absent","on-a")+btn("late","Late","on-l")+"</div></div>";
   }).join("") || '<p class="empty">No students in this batch yet.</p>';
@@ -760,6 +762,7 @@ $("coverEditBtn").addEventListener("click",function(){
   ed.scrollIntoView({behavior:"smooth",block:"start"});
 });
 $("addTeacher").addEventListener("click",function(){ teacherForm(null); });
+$("addTeacher2").addEventListener("click",function(){ teacherForm(null); });
 function teacherForm(existing){
   var v=existing||{name:"",subject:"",phone:""};
   openForm(existing?"Edit teacher":"Add teacher",[
