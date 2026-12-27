@@ -65,7 +65,13 @@ a{color:var(--brand2)}
 .profile-id .tagline{color:var(--muted);margin:5px 0 0;font-size:15px}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .meta span{background:var(--chip);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
-.logo-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.logo-wrap{position:relative;flex:none;margin-top:-59px;z-index:3}
+.logo-wrap .logo{margin-top:0}
+.logo-overlay{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);display:flex;gap:5px;z-index:4}
+.logo-btn{width:34px;height:34px;min-height:34px;border-radius:50%;border:2px solid #fff;
+  background:#0b5d3b;color:#fff;font-size:15px;line-height:1;padding:0;box-shadow:var(--shadow)}
+.logo-btn.del{background:#b3261e}
+.logo-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px}
 .logo-size{background:var(--chip);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
 .teachers{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:14px}
 .teacher{border:1px solid var(--line);border-radius:12px;padding:11px 13px}
@@ -190,7 +196,14 @@ section[hidden]{display:none}
   </div>
   <div class="profile">
     <div class="profile-top">
-      <div class="logo" id="logo" aria-label="Coaching logo">GV</div>
+      <div class="logo-wrap">
+        <div class="logo" id="logo" aria-label="Coaching logo">GV</div>
+        <div class="logo-overlay">
+          <button class="logo-btn" id="logoUploadBtn2" type="button" title="Upload logo" aria-label="Upload logo">⬆</button>
+          <button class="logo-btn" id="logoEditBtn2" type="button" title="Edit logo" aria-label="Edit logo">✏️</button>
+          <button class="logo-btn del" id="logoDeleteBtn2" type="button" title="Delete logo" aria-label="Delete logo">🗑</button>
+        </div>
+      </div>
       <div class="profile-id">
         <h1 id="pName">Green Valley Coaching</h1>
         <p class="tagline" id="pTagline"></p>
@@ -700,6 +713,12 @@ function deleteLogo(){
 $("removeLogo").addEventListener("click",deleteLogo);
 $("logoDeleteBtn").addEventListener("click",deleteLogo);
 $("logoUploadBtn").addEventListener("click",function(){ $("eLogoFile").click(); });
+$("logoUploadBtn2").addEventListener("click",function(){ $("eLogoFile").click(); });
+$("logoDeleteBtn2").addEventListener("click",deleteLogo);
+$("logoEditBtn2").addEventListener("click",function(){
+  var ed=$("editor"); ed.hidden=false;
+  ed.scrollIntoView({behavior:"smooth",block:"start"});
+});
 $("logoEditBtn").addEventListener("click",function(){
   var ed=$("editor"); ed.hidden=false;
   ed.scrollIntoView({behavior:"smooth",block:"start"});
