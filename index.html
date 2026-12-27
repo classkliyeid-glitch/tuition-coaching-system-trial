@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Tuition &amp; Coaching System — Free Trial by Shahida Studio</title>
+<style>
+:root{
+  --bg:#eef3f0; --card:#ffffff; --ink:#14231b; --muted:#5c6f64; --line:#dce6df;
+  --brand:#0b5d3b; --brand2:#0e7a4d; --gold:#c5a46d; --gold-ink:#7a5c22;
+  --danger:#b3261e; --warn-ink:#7a5200; --warn-bg:#fff3d1; --ok:#0b5d3b; --ok-bg:#e2f2e8;
+  --bad-bg:#fdecea; --late-bg:#fff3d1; --chip:#e7efe9; --input:#ffffff;
+  --shadow:0 2px 10px rgba(11,60,38,.09);
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#0d1511; --card:#16211a; --ink:#e8f0ea; --muted:#9db3a5; --line:#26362c;
+    --brand:#2ea36d; --brand2:#35b87c; --gold:#c5a46d; --gold-ink:#e3c98f;
+    --danger:#f28b82; --warn-ink:#f2c14e; --warn-bg:#33290f; --ok:#5fd39a; --ok-bg:#123524;
+    --bad-bg:#3a1714; --late-bg:#33290f; --chip:#1d2c22; --input:#101a13; --shadow:0 2px 10px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px}
+input,select,textarea{min-height:42px;background:var(--input);border:1px solid var(--line);
+  border-radius:10px;padding:9px 11px;width:100%}
+label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin:0 0 5px}
+a{color:var(--brand2)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px 52px}
+
+/* Trial banner */
+.trial-bar{background:#170d18;color:#f8f2ed;text-align:center;padding:10px 14px;
+  font-size:14px;letter-spacing:.04em}
+.trial-bar strong{color:var(--gold);letter-spacing:.14em}
+.demo-note{background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--gold);
+  border-radius:12px;padding:11px 14px;margin:14px 0 0;font-size:14px;line-height:1.45}
+
+/* Profile header — Facebook / LinkedIn style */
+.cover{height:190px;border-radius:0 0 18px 18px;position:relative;overflow:hidden;margin-top:14px;
+  background:linear-gradient(120deg,#083d27,#0b5d3b 45%,#12805a 75%,#c5a46d 145%)}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.22),transparent 42%),
+             radial-gradient(circle at 8% 95%,rgba(197,164,109,.35),transparent 45%)}
+.cover-tag{position:absolute;right:14px;bottom:12px;z-index:2;color:#fff;font-size:11px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.38);padding:6px 11px;border-radius:999px}
+.profile{background:var(--card);border:1px solid var(--line);border-top:none;border-radius:0 0 18px 18px;
+  box-shadow:var(--shadow);padding:0 18px 16px}
+.profile-top{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.logo{width:118px;height:118px;border-radius:50%;border:5px solid var(--card);margin-top:-59px;flex:none;
+  background:linear-gradient(140deg,#0b5d3b,#12805a);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:38px;font-weight:800;overflow:hidden;position:relative;z-index:3;box-shadow:var(--shadow)}
+.logo img{width:100%;height:100%;object-fit:cover}
+.profile-id{flex:1 1 250px;padding-top:10px;min-width:0}
+.profile-id h1{margin:0;font-size:clamp(24px,5vw,34px);line-height:1.12}
+.profile-id .tagline{color:var(--muted);margin:5px 0 0;font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.meta span{background:var(--chip);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.teachers{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:14px}
+.teacher{border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.teacher b{display:block;font-size:15px}
+.teacher small{color:var(--muted);display:block;margin-top:2px;font-size:13px}
+.profile-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+
+/* Buttons */
+.btn{border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:11px;
+  padding:9px 16px;font-weight:700;font-size:14px}
+.btn.secondary{background:transparent;color:var(--brand2)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#241a05}
+.btn.small{min-height:38px;padding:6px 12px;font-size:13px;border-radius:9px}
+.btn.danger{background:transparent;border-color:var(--danger);color:var(--danger)}
+.btn:active{transform:translateY(1px)}
+
+/* Editor */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:16px;margin-top:14px}
+.panel h2{margin:0 0 4px;font-size:19px}
+.panel .hint{color:var(--muted);font-size:13.5px;margin:0 0 14px;line-height:1.45}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.field{margin-bottom:12px}
+.upload-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.upload-row input[type=file]{flex:1 1 200px}
+.row-actions{display:flex;gap:7px;flex:none}
+.list-row{display:flex;gap:10px;align-items:center;justify-content:space-between;
+  border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:9px;flex-wrap:wrap}
+.list-row .who{min-width:0;flex:1 1 180px}
+.list-row b{display:block}
+.list-row small{color:var(--muted);display:block;margin-top:2px;font-size:13px;line-height:1.4}
+
+/* Tabs */
+.tabs{display:flex;gap:8px;margin:18px 0 0;flex-wrap:wrap}
+.tab{flex:1 1 100px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:12px;padding:11px 8px;font-weight:700;font-size:14.5px}
+.tab[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+section[hidden]{display:none}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.section-head h2{margin:0;font-size:20px}
+.section-head p{margin:3px 0 0;color:var(--muted);font-size:13.5px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;box-shadow:var(--shadow)}
+.stat b{font-size:24px;display:block}
+.stat small{color:var(--muted);font-size:12.5px;font-weight:600}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.toolbar>*{flex:1 1 160px}
+.empty{color:var(--muted);text-align:center;padding:22px 10px;font-size:14.5px}
+
+/* Schedule */
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:11px}
+.day{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card)}
+.day.today{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+.day-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}
+.day-head b{font-size:15px}
+.holiday-tag{background:var(--warn-bg);color:var(--warn-ink);font-size:11.5px;font-weight:800;
+  letter-spacing:.06em;padding:4px 9px;border-radius:999px;text-transform:uppercase}
+.slot{border:1px solid var(--line);border-radius:11px;padding:9px 11px;margin-bottom:8px}
+.slot b{display:block;font-size:14px}
+.slot small{color:var(--muted);display:block;font-size:12.5px;margin-top:2px;line-height:1.4}
+.slot .row-actions{margin-top:8px}
+.day .add-slot{width:100%}
+
+/* Attendance */
+.att-summary{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.att-summary span{border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700;background:var(--chip)}
+.att-summary .p{background:var(--ok-bg);color:var(--ok)}
+.att-summary .a{background:var(--bad-bg);color:var(--danger)}
+.att-summary .l{background:var(--late-bg);color:var(--warn-ink)}
+.mark{display:flex;gap:6px;flex:none;flex-wrap:wrap}
+.mark button{min-height:40px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);
+  background:transparent;font-weight:700;font-size:13px;color:var(--muted)}
+.mark button.on-p{background:var(--brand);border-color:var(--brand);color:#fff}
+.mark button.on-a{background:var(--danger);border-color:var(--danger);color:#fff}
+.mark button.on-l{background:var(--gold);border-color:var(--gold);color:#241a05}
+.holiday-banner{background:var(--warn-bg);color:var(--warn-ink);border-radius:12px;
+  padding:11px 14px;margin-bottom:12px;font-size:14px;font-weight:600}
+
+/* Full kit footer */
+.fullkit{margin-top:26px;background:#170d18;color:#f8f2ed;border-radius:18px;padding:22px 20px}
+.fullkit h2{margin:0 0 6px;font-size:21px}
+.fullkit h2 span{color:var(--gold)}
+.fullkit p{color:#d8cdd6;line-height:1.55;margin:0 0 14px;font-size:14.5px}
+.fullkit ul{margin:0 0 16px;padding:0;list-style:none;display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.fullkit li{border:1px solid #3a2a3d;border-radius:11px;padding:10px 13px;font-size:14px}
+.fullkit li::before{content:"🔒 ";font-size:12px}
+.fullkit a{color:var(--gold);font-weight:700}
+.trial-tools{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.foot{color:var(--muted);font-size:13px;text-align:center;margin-top:18px;line-height:1.6}
+
+/* Modal + toast */
+.overlay{position:fixed;inset:0;background:rgba(10,16,12,.55);display:none;align-items:flex-end;
+  justify-content:center;z-index:50;padding:0}
+.overlay.open{display:flex}
+.modal{background:var(--card);color:var(--ink);width:100%;max-width:520px;max-height:92vh;overflow:auto;
+  border-radius:18px 18px 0 0;padding:20px 18px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:640px){.overlay{align-items:center;padding:18px}.modal{border-radius:18px}}
+.modal h3{margin:0 0 14px;font-size:19px}
+.modal-actions{display:flex;gap:9px;margin-top:16px}
+.modal-actions .btn{flex:1}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:#170d18;color:#f8f2ed;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;
+  opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}.btn:active{transform:none}}
+</style>
+</head>
+<body>
+
+<div class="trial-bar"><strong>FREE TRIAL</strong> &nbsp;by Shahida Studio — Tuition &amp; Coaching Management System</div>
+
+<div class="wrap">
+  <div class="demo-note"><strong>Demo version:</strong> this trial runs with sample data so you can try it.
+    Please do <strong>not</strong> enter real student records here. Your changes are saved only in this browser.</div>
+
+  <!-- ===== Profile header ===== -->
+  <div class="cover" id="cover">
+    <span class="cover-tag">Admissions Open</span>
+  </div>
+  <div class="profile">
+    <div class="profile-top">
+      <div class="logo" id="logo" aria-label="Coaching logo">GV</div>
+      <div class="profile-id">
+        <h1 id="pName">Green Valley Coaching</h1>
+        <p class="tagline" id="pTagline"></p>
+        <div class="meta" id="pMeta"></div>
+      </div>
+    </div>
+    <div class="teachers" id="teacherCards"></div>
+    <div class="profile-actions">
+      <button class="btn" id="toggleEditor" type="button">✏️ Edit name, logo &amp; cover</button>
+      <button class="btn secondary" id="downloadTrial" type="button">⬇ Download this free trial file</button>
+    </div>
+  </div>
+
+  <!-- ===== Header editor ===== -->
+  <div class="panel" id="editor" hidden>
+    <h2>Header editor</h2>
+    <p class="hint">Try it with your own coaching name, logo and cover photo — exactly like your Facebook or LinkedIn page header.</p>
+    <div class="grid2">
+      <div class="field"><label for="eName">Coaching / school name</label><input id="eName" type="text"></div>
+      <div class="field"><label for="eTagline">Short line (classes offered)</label><input id="eTagline" type="text"></div>
+      <div class="field"><label for="eTiming">Timing</label><input id="eTiming" type="text" placeholder="Mon–Sat · 3:00–8:00 PM"></div>
+      <div class="field"><label for="ePhone">Coaching phone</label><input id="ePhone" type="tel"></div>
+    </div>
+    <div class="field">
+      <label for="eLogoFile">Upload logo (round picture)</label>
+      <div class="upload-row">
+        <input id="eLogoFile" type="file" accept="image/*">
+        <button class="btn secondary small" id="removeLogo" type="button">Remove logo</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="eCoverFile">Upload cover photo (top banner)</label>
+      <div class="upload-row">
+        <input id="eCoverFile" type="file" accept="image/*">
+        <button class="btn secondary small" id="removeCover" type="button">Remove cover</button>
+      </div>
+    </div>
+    <button class="btn" id="saveProfile" type="button">Save header</button>
+
+    <h2 style="margin-top:24px">Teachers</h2>
+    <p class="hint">These names and numbers show under the header. Edit or delete any teacher, or add your own.</p>
+    <div id="teacherList"></div>
+    <button class="btn secondary" id="addTeacher" type="button">+ Add teacher</button>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <!-- ===== Tabs ===== -->
+  <div class="tabs" role="tablist" aria-label="Trial sections">
+    <button class="tab" role="tab" data-tab="students" aria-selected="true" type="button">Students</button>
+    <button class="tab" role="tab" data-tab="schedule" aria-selected="false" type="button">Batches &amp; Schedule</button>
+    <button class="tab" role="tab" data-tab="attendance" aria-selected="false" type="button">Attendance</button>
+  </div>
+
+  <!-- ===== Students ===== -->
+  <section id="tab-students" class="panel">
+    <div class="section-head">
+      <div><h2>Students</h2><p>Sample students — add, edit or delete to try it.</p></div>
+      <button class="btn" id="addStudent" type="button">+ Add student</button>
+    </div>
+    <div class="toolbar">
+      <input id="studentSearch" type="search" placeholder="Search by name or roll no…" aria-label="Search students">
+      <select id="studentBatchFilter" aria-label="Filter by batch"></select>
+    </div>
+    <div id="studentList"></div>
+  </section>
+
+  <!-- ===== Batches & schedule ===== -->
+  <section id="tab-schedule" class="panel" hidden>
+    <div class="section-head">
+      <div><h2>Batches</h2><p>Morning / evening groups, class and room.</p></div>
+      <button class="btn" id="addBatch" type="button">+ Add batch</button>
+    </div>
+    <div id="batchList"></div>
+
+    <div class="section-head" style="margin-top:22px">
+      <div><h2>Weekly schedule</h2><p>Which class, which day, which time — and the weekly holiday.</p></div>
+      <button class="btn" id="addSlot" type="button">+ Add class</button>
+    </div>
+    <div class="week" id="weekGrid"></div>
+  </section>
+
+  <!-- ===== Attendance ===== -->
+  <section id="tab-attendance" class="panel" hidden>
+    <div class="section-head">
+      <div><h2>Attendance</h2><p>Mark present, absent or late for any date.</p></div>
+    </div>
+    <div class="toolbar">
+      <input id="attDate" type="date" aria-label="Attendance date">
+      <select id="attBatchFilter" aria-label="Attendance batch"></select>
+    </div>
+    <div id="attHoliday"></div>
+    <div class="att-summary" id="attSummary"></div>
+    <div class="toolbar">
+      <button class="btn secondary" id="markAllPresent" type="button">Mark all present</button>
+      <button class="btn danger" id="clearAttendance" type="button">Delete this day's attendance</button>
+    </div>
+    <div id="attList"></div>
+    <h3 style="margin:20px 0 10px;font-size:16px">Saved attendance days</h3>
+    <div id="attHistory"></div>
+  </section>
+
+  <!-- ===== Full kit ===== -->
+  <div class="fullkit">
+    <h2>The full kit has <span>much more</span></h2>
+    <p>This free trial includes the header editor, students, batches, weekly schedule and attendance.
+       The complete Tuition &amp; Coaching Management System by Shahida Studio also includes:</p>
+    <ul>
+      <li>Fees, dues &amp; defaulter list</li>
+      <li>Fee receipts</li>
+      <li>Homework tracking</li>
+      <li>Tests, merit list &amp; report cards</li>
+      <li>Paper maker with answer key</li>
+      <li>Viva &amp; practical helper</li>
+      <li>Past papers — official board links</li>
+      <li>Ready WhatsApp messages for parents</li>
+      <li>Admission inquiries &amp; follow-ups</li>
+      <li>Teacher salary record</li>
+      <li>Certificates &amp; roll number slips</li>
+      <li>PIN lock, backup &amp; restore</li>
+    </ul>
+    <p style="margin:0">To get the full kit or ask a question, email
+      <a href="mailto:shahidastudio@gmail.com">shahidastudio@gmail.com</a></p>
+  </div>
+
+  <div class="trial-tools">
+    <button class="btn gold" id="downloadTrial2" type="button">⬇ Download this free trial</button>
+    <button class="btn secondary" id="resetDemo" type="button">Reset sample data</button>
+  </div>
+  <p class="foot">FREE TRIAL by Shahida Studio · Works offline in one file · Sample data only — do not enter real student records in the trial.<br>
+  Support: <a href="mailto:shahidastudio@gmail.com">shahidastudio@gmail.com</a></p>
+</div>
+
+<!-- Modal -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <div class="modal-actions">
+      <button class="btn secondary" id="modalCancel" type="button">Cancel</button>
+      <button class="btn" id="modalSave" type="button">Save</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var KEY = "shahida-tuition-trial-v1";
+var DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+var uid = function(){ return "id" + Date.now().toString(36) + Math.random().toString(36).slice(2,7); };
+var esc = function(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+var $ = function(id){ return document.getElementById(id); };
+
+function defaults(){
+  var b1=uid(), b2=uid(), b3=uid();
+  var t1=uid(), t2=uid(), t3=uid();
+  var students=[
+    ["Ayesha Khan","01","Class 10",b1],["Bilal Ahmed","02","Class 10",b1],
+    ["Fatima Noor","03","Class 10",b1],["Hassan Raza","04","Class 9",b2],
+    ["Maryam Tariq","05","Class 9",b2],["Usman Ali","06","Class 9",b2],
+    ["Zainab Iqbal","07","Class 12",b3],["Ali Hamza","08","Class 12",b3]
+  ].map(function(s){ return {id:uid(),name:s[0],roll:s[1],cls:s[2],batchId:s[3],phone:"0300-0000000"}; });
+  return {
+    profile:{
+      name:"Green Valley Coaching",
+      tagline:"Class 9 to 12 · Science & Computer Science",
+      timing:"Mon–Sat · 3:00–8:00 PM",
+      phone:"0300-1234567",
+      logo:"", cover:"",
+      teachers:[
+        {id:t1,name:"Sir Ahmed Raza",subject:"Mathematics & Physics",phone:"0300-1111111"},
+        {id:t2,name:"Miss Sara Khan",subject:"English & Biology",phone:"0300-2222222"},
+        {id:t3,name:"Sir Imran Sheikh",subject:"Chemistry & Computer",phone:"0300-3333333"}
+      ]
+    },
+    batches:[
+      {id:b1,name:"Evening Batch A",cls:"Class 10",time:"4:00–6:00 PM",room:"Room 1"},
+      {id:b2,name:"Evening Batch B",cls:"Class 9",time:"3:00–5:00 PM",room:"Room 2"},
+      {id:b3,name:"Senior Batch",cls:"Class 11–12",time:"6:00–8:00 PM",room:"Room 1"}
+    ],
+    students:students,
+    schedule:[
+      {id:uid(),day:"Monday",batchId:b1,subject:"Mathematics",teacher:"Sir Ahmed Raza",start:"16:00",end:"17:00"},
+      {id:uid(),day:"Monday",batchId:b2,subject:"English",teacher:"Miss Sara Khan",start:"15:00",end:"16:00"},
+      {id:uid(),day:"Tuesday",batchId:b1,subject:"Physics",teacher:"Sir Ahmed Raza",start:"16:00",end:"17:00"},
+      {id:uid(),day:"Tuesday",batchId:b3,subject:"Chemistry",teacher:"Sir Imran Sheikh",start:"18:00",end:"19:00"},
+      {id:uid(),day:"Wednesday",batchId:b1,subject:"Biology",teacher:"Miss Sara Khan",start:"16:00",end:"17:00"},
+      {id:uid(),day:"Thursday",batchId:b2,subject:"Mathematics",teacher:"Sir Ahmed Raza",start:"15:00",end:"16:00"},
+      {id:uid(),day:"Friday",batchId:b3,subject:"Computer Science",teacher:"Sir Imran Sheikh",start:"18:00",end:"19:00"},
+      {id:uid(),day:"Saturday",batchId:b1,subject:"Test & Revision",teacher:"All teachers",start:"16:00",end:"18:00"}
+    ],
+    holidays:{Sunday:true},
+    attendance:{}
+  };
+}
+
+var state;
+try{
+  var raw = localStorage.getItem(KEY);
+  state = raw ? JSON.parse(raw) : defaults();
+  if(!state || !state.profile || !Array.isArray(state.students)) state = defaults();
+}catch(e){ state = defaults(); }
+
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch(e){ toast("Storage is full — try a smaller logo or cover photo."); }
+}
+function batchName(id){
+  var b = state.batches.filter(function(x){return x.id===id;})[0];
+  return b ? b.name : "No batch";
+}
+function initials(name){
+  return name.split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w[0].toUpperCase();}).join("") || "GV";
+}
+var toastTimer;
+function toast(msg){
+  var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show");},2600);
+}
+
+/* ---------- Modal form ---------- */
+var modalSaveHandler=null;
+function closeModal(){ $("overlay").classList.remove("open"); modalSaveHandler=null; }
+function openForm(title, fields, values, saveLabel, onSave){
+  $("modalTitle").textContent=title;
+  $("modalSave").textContent=saveLabel||"Save";
+  $("modalSave").className="btn";
+  var html="";
+  fields.forEach(function(f){
+    html+='<div class="field"><label for="mf-'+f.key+'">'+esc(f.label)+"</label>";
+    if(f.type==="select"){
+      html+='<select id="mf-'+f.key+'">'+f.options.map(function(o){
+        return '<option value="'+esc(o.value)+'"'+(String(values[f.key])===String(o.value)?" selected":"")+">"+esc(o.label)+"</option>";
+      }).join("")+"</select>";
+    }else{
+      html+='<input id="mf-'+f.key+'" type="'+(f.type||"text")+'" value="'+esc(values[f.key]||"")+'"'+(f.placeholder?' placeholder="'+esc(f.placeholder)+'"':"")+">";
+    }
+    html+="</div>";
+  });
+  $("modalBody").innerHTML=html;
+  modalSaveHandler=function(){
+    var out={};
+    fields.forEach(function(f){ out[f.key]=$("mf-"+f.key).value.trim(); });
+    if(onSave(out)!==false) closeModal();
+  };
+  $("overlay").classList.add("open");
+  var first=$("modalBody").querySelector("input,select");
+  if(first) first.focus();
+}
+function openConfirm(title, message, confirmLabel, onConfirm){
+  $("modalTitle").textContent=title;
+  $("modalBody").innerHTML='<p style="margin:0;line-height:1.55;color:var(--muted)">'+esc(message)+"</p>";
+  $("modalSave").textContent=confirmLabel;
+  $("modalSave").className="btn danger";
+  modalSaveHandler=function(){ onConfirm(); closeModal(); };
+  $("overlay").classList.add("open");
+}
+$("modalCancel").addEventListener("click",closeModal);
+$("modalSave").addEventListener("click",function(){ if(modalSaveHandler) modalSaveHandler(); });
+$("overlay").addEventListener("click",function(e){ if(e.target===this) closeModal(); });
+
+function batchOptions(includeAll){
+  var opts = includeAll ? [{value:"",label:"All batches"}] : [];
+  state.batches.forEach(function(b){ opts.push({value:b.id,label:b.name+" ("+b.cls+")"}); });
+  if(!state.batches.length) opts.push({value:"",label:"No batch yet"});
+  return opts;
+}
+function fillBatchSelect(sel, includeAll){
+  var cur=sel.value;
+  sel.innerHTML=batchOptions(includeAll).map(function(o){
+    return '<option value="'+esc(o.value)+'">'+esc(o.label)+"</option>"; }).join("");
+  if([].some.call(sel.options,function(o){return o.value===cur;})) sel.value=cur;
+}
+
+/* ---------- Render: profile ---------- */
+function renderProfile(){
+  var p=state.profile;
+  $("pName").textContent=p.name;
+  $("pTagline").textContent=p.tagline;
+  $("pMeta").innerHTML =
+    (p.timing?'<span>🕐 '+esc(p.timing)+"</span>":"") +
+    (p.phone?'<span>📞 '+esc(p.phone)+"</span>":"") +
+    '<span>👥 '+state.students.length+" students</span>" +
+    '<span>📚 '+state.batches.length+" batches</span>";
+  var logo=$("logo");
+  logo.innerHTML = p.logo ? '<img src="'+p.logo+'" alt="Coaching logo">' : esc(initials(p.name));
+  var cover=$("cover");
+  var old=cover.querySelector("img"); if(old) old.remove();
+  if(p.cover){
+    var img=document.createElement("img"); img.src=p.cover; img.alt="Cover photo";
+    cover.insertBefore(img, cover.firstChild);
+  }
+  $("teacherCards").innerHTML = p.teachers.map(function(t){
+    return '<div class="teacher"><b>'+esc(t.name)+"</b><small>"+esc(t.subject)+
+      (t.phone?" · 📞 "+esc(t.phone):"")+"</small></div>";
+  }).join("") || '<div class="teacher"><small>No teachers added yet — open the editor to add one.</small></div>';
+  $("teacherList").innerHTML = p.teachers.map(function(t){
+    return '<div class="list-row"><div class="who"><b>'+esc(t.name)+"</b><small>"+esc(t.subject)+
+      (t.phone?" · "+esc(t.phone):"")+'</small></div><div class="row-actions">'+
+      '<button class="btn secondary small" data-edit-teacher="'+t.id+'" type="button">Edit</button>'+
+      '<button class="btn danger small" data-del-teacher="'+t.id+'" type="button">Delete</button></div></div>';
+  }).join("") || '<p class="empty">No teachers yet.</p>';
+  $("eName").value=p.name; $("eTagline").value=p.tagline;
+  $("eTiming").value=p.timing; $("ePhone").value=p.phone;
+  $("stats").innerHTML =
+    '<div class="stat"><b>'+state.students.length+'</b><small>Students</small></div>'+
+    '<div class="stat"><b>'+state.batches.length+'</b><small>Batches</small></div>'+
+    '<div class="stat"><b>'+state.schedule.length+'</b><small>Classes / week</small></div>'+
+    '<div class="stat"><b>'+Object.keys(state.attendance).length+'</b><small>Attendance days saved</small></div>';
+}
+
+/* ---------- Render: students ---------- */
+function renderStudents(){
+  fillBatchSelect($("studentBatchFilter"), true);
+  var q=$("studentSearch").value.trim().toLowerCase();
+  var bf=$("studentBatchFilter").value;
+  var list=state.students.filter(function(s){
+    return (!bf || s.batchId===bf) &&
+      (!q || s.name.toLowerCase().indexOf(q)>-1 || String(s.roll).toLowerCase().indexOf(q)>-1);
+  });
+  $("studentList").innerHTML = list.map(function(s){
+    return '<div class="list-row"><div class="who"><b>'+esc(s.name)+'</b><small>Roll '+esc(s.roll||"—")+
+      " · "+esc(s.cls)+" · "+esc(batchName(s.batchId))+(s.phone?" · 📞 "+esc(s.phone):"")+
+      '</small></div><div class="row-actions">'+
+      '<button class="btn secondary small" data-edit-student="'+s.id+'" type="button">Edit</button>'+
+      '<button class="btn danger small" data-del-student="'+s.id+'" type="button">Delete</button></div></div>';
+  }).join("") || '<p class="empty">No students found. Tap “+ Add student” to add one.</p>';
+}
+function studentForm(existing){
+  var v=existing||{name:"",roll:"",cls:"Class 10",batchId:state.batches[0]?state.batches[0].id:"",phone:""};
+  openForm(existing?"Edit student":"Add student",[
+    {key:"name",label:"Student name",placeholder:"e.g. Ayesha Khan"},
+    {key:"roll",label:"Roll number"},
+    {key:"cls",label:"Class",placeholder:"e.g. Class 10"},
+    {key:"batchId",label:"Batch",type:"select",options:batchOptions(false)},
+    {key:"phone",label:"Parent phone (sample only in trial)",type:"tel"}
+  ],v, existing?"Save changes":"Add student", function(out){
+    if(!out.name){ toast("Please write the student name."); return false; }
+    if(existing){ Object.assign(existing,out); toast("Student updated."); }
+    else{ out.id=uid(); state.students.push(out); toast("Student added."); }
+    save(); renderAll();
+  });
+}
+
+/* ---------- Render: batches & schedule ---------- */
+function renderSchedule(){
+  $("batchList").innerHTML = state.batches.map(function(b){
+    var count=state.students.filter(function(s){return s.batchId===b.id;}).length;
+    return '<div class="list-row"><div class="who"><b>'+esc(b.name)+'</b><small>'+esc(b.cls)+
+      " · "+esc(b.time)+(b.room?" · "+esc(b.room):"")+" · "+count+" students"+
+      '</small></div><div class="row-actions">'+
+      '<button class="btn secondary small" data-edit-batch="'+b.id+'" type="button">Edit</button>'+
+      '<button class="btn danger small" data-del-batch="'+b.id+'" type="button">Delete</button></div></div>';
+  }).join("") || '<p class="empty">No batches yet. Tap “+ Add batch”.</p>';
+
+  var todayName=DAYS[(new Date().getDay()+6)%7];
+  $("weekGrid").innerHTML = DAYS.map(function(day){
+    var holiday=!!state.holidays[day];
+    var slots=state.schedule.filter(function(s){return s.day===day;})
+      .sort(function(a,b){return a.start<b.start?-1:1;});
+    var body = holiday
+      ? '<p class="empty" style="padding:12px 4px">Weekly holiday — no classes.</p>'
+      : (slots.map(function(s){
+          return '<div class="slot"><b>'+esc(s.subject)+'</b><small>'+esc(fmtTime(s.start))+"–"+esc(fmtTime(s.end))+
+            "<br>"+esc(batchName(s.batchId))+(s.teacher?"<br>"+esc(s.teacher):"")+
+            '</small><div class="row-actions">'+
+            '<button class="btn secondary small" data-edit-slot="'+s.id+'" type="button">Edit</button>'+
+            '<button class="btn danger small" data-del-slot="'+s.id+'" type="button">Delete</button></div></div>';
+        }).join("") || '<p class="empty" style="padding:12px 4px">No classes this day.</p>');
+    return '<div class="day'+(day===todayName?" today":"")+'"><div class="day-head"><b>'+day+
+      (day===todayName?" · Today":"")+"</b>"+
+      (holiday?'<span class="holiday-tag">Holiday</span>':"")+"</div>"+body+
+      '<button class="btn secondary small add-slot" data-add-slot-day="'+day+'" type="button">+ Add class</button>'+
+      '<button class="btn secondary small add-slot" style="margin-top:7px" data-toggle-holiday="'+day+'" type="button">'+
+      (holiday?"Remove holiday":"Mark as holiday")+"</button></div>";
+  }).join("");
+}
+function fmtTime(t){
+  if(!t) return "";
+  var parts=t.split(":"), h=+parts[0], m=parts[1]||"00";
+  var suffix=h>=12?"PM":"AM"; var h12=h%12||12;
+  return h12+":"+m+" "+suffix;
+}
+function batchForm(existing){
+  var v=existing||{name:"",cls:"Class 10",time:"4:00–6:00 PM",room:""};
+  openForm(existing?"Edit batch":"Add batch",[
+    {key:"name",label:"Batch name",placeholder:"e.g. Evening Batch A"},
+    {key:"cls",label:"Class",placeholder:"e.g. Class 10"},
+    {key:"time",label:"Batch timing",placeholder:"e.g. 4:00–6:00 PM"},
+    {key:"room",label:"Room / place",placeholder:"e.g. Room 1"}
+  ],v, existing?"Save changes":"Add batch", function(out){
+    if(!out.name){ toast("Please write the batch name."); return false; }
+    if(existing){ Object.assign(existing,out); toast("Batch updated."); }
+    else{ out.id=uid(); state.batches.push(out); toast("Batch added."); }
+    save(); renderAll();
+  });
+}
+function slotForm(existing, presetDay){
+  var v=existing||{day:presetDay||"Monday",batchId:state.batches[0]?state.batches[0].id:"",
+    subject:"",teacher:"",start:"16:00",end:"17:00"};
+  openForm(existing?"Edit class":"Add class to schedule",[
+    {key:"day",label:"Day",type:"select",options:DAYS.map(function(d){return{value:d,label:d};})},
+    {key:"batchId",label:"Batch",type:"select",options:batchOptions(false)},
+    {key:"subject",label:"Subject",placeholder:"e.g. Mathematics"},
+    {key:"teacher",label:"Teacher",placeholder:"e.g. Sir Ahmed Raza"},
+    {key:"start",label:"Start time",type:"time"},
+    {key:"end",label:"End time",type:"time"}
+  ],v, existing?"Save changes":"Add class", function(out){
+    if(!out.subject){ toast("Please write the subject."); return false; }
+    if(state.holidays[out.day]) delete state.holidays[out.day];
+    if(existing){ Object.assign(existing,out); toast("Class updated."); }
+    else{ out.id=uid(); state.schedule.push(out); toast("Class added."); }
+    save(); renderAll();
+  });
+}
+
+/* ---------- Render: attendance ---------- */
+function attStudents(){
+  var bf=$("attBatchFilter").value;
+  return state.students.filter(function(s){ return !bf || s.batchId===bf; });
+}
+function renderAttendance(){
+  fillBatchSelect($("attBatchFilter"), true);
+  var date=$("attDate").value;
+  var dayName=date ? DAYS[(new Date(date+"T12:00:00").getDay()+6)%7] : "";
+  $("attHoliday").innerHTML = (dayName && state.holidays[dayName])
+    ? '<div class="holiday-banner">🏖 '+dayName+" is marked as a holiday. You can still mark attendance if a special class was held.</div>" : "";
+  var rec=state.attendance[date]||{};
+  var list=attStudents();
+  var p=0,a=0,l=0;
+  list.forEach(function(s){
+    if(rec[s.id]==="present")p++; else if(rec[s.id]==="absent")a++; else if(rec[s.id]==="late")l++;
+  });
+  $("attSummary").innerHTML='<span class="p">Present: '+p+'</span><span class="a">Absent: '+a+
+    '</span><span class="l">Late: '+l+'</span><span>Not marked: '+(list.length-p-a-l)+"</span>";
+  $("attList").innerHTML = list.map(function(s){
+    var cur=rec[s.id]||"";
+    function btn(val,label,cls){
+      return '<button type="button" data-mark="'+s.id+":"+val+'" class="'+(cur===val?cls:"")+'" aria-pressed="'+(cur===val)+'">'+label+"</button>";
+    }
+    return '<div class="list-row"><div class="who"><b>'+esc(s.name)+'</b><small>Roll '+esc(s.roll||"—")+
+      " · "+esc(s.cls)+" · "+esc(batchName(s.batchId))+'</small></div><div class="mark">'+
+      btn("present","Present","on-p")+btn("absent","Absent","on-a")+btn("late","Late","on-l")+"</div></div>";
+  }).join("") || '<p class="empty">No students in this batch yet.</p>';
+
+  var dates=Object.keys(state.attendance).sort().reverse();
+  $("attHistory").innerHTML = dates.map(function(d){
+    var r=state.attendance[d], pp=0,aa=0,ll=0;
+    Object.keys(r).forEach(function(k){
+      if(r[k]==="present")pp++; else if(r[k]==="absent")aa++; else if(r[k]==="late")ll++;
+    });
+    return '<div class="list-row"><div class="who"><b>'+esc(d)+'</b><small>Present '+pp+
+      " · Absent "+aa+" · Late "+ll+'</small></div><div class="row-actions">'+
+      '<button class="btn secondary small" data-open-att="'+d+'" type="button">Open / Edit</button>'+
+      '<button class="btn danger small" data-del-att="'+d+'" type="button">Delete</button></div></div>';
+  }).join("") || '<p class="empty">No attendance saved yet — mark today above.</p>';
+}
+
+function renderAll(){ renderProfile(); renderStudents(); renderSchedule(); renderAttendance(); }
+
+/* ---------- Image upload (downscaled, stored in browser) ---------- */
+function readImage(file, maxSize, cb){
+  if(!file) return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      var scale=Math.min(1, maxSize/Math.max(img.width,img.height));
+      var canvas=document.createElement("canvas");
+      canvas.width=Math.round(img.width*scale); canvas.height=Math.round(img.height*scale);
+      canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+      cb(canvas.toDataURL("image/jpeg",0.85));
+    };
+    img.onerror=function(){ toast("That image could not be read. Try another photo."); };
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ---------- Events ---------- */
+$("toggleEditor").addEventListener("click",function(){
+  var ed=$("editor"); ed.hidden=!ed.hidden;
+  if(!ed.hidden) ed.scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("saveProfile").addEventListener("click",function(){
+  state.profile.name=$("eName").value.trim()||"Green Valley Coaching";
+  state.profile.tagline=$("eTagline").value.trim();
+  state.profile.timing=$("eTiming").value.trim();
+  state.profile.phone=$("ePhone").value.trim();
+  save(); renderAll(); toast("Header saved. Looks like your own page now!");
+});
+$("eLogoFile").addEventListener("change",function(){
+  readImage(this.files[0],420,function(data){
+    state.profile.logo=data; save(); renderProfile(); toast("Logo updated.");
+  }); this.value="";
+});
+$("eCoverFile").addEventListener("change",function(){
+  readImage(this.files[0],1280,function(data){
+    state.profile.cover=data; save(); renderProfile(); toast("Cover photo updated.");
+  }); this.value="";
+});
+$("removeLogo").addEventListener("click",function(){
+  state.profile.logo=""; save(); renderProfile(); toast("Logo removed.");
+});
+$("removeCover").addEventListener("click",function(){
+  state.profile.cover=""; save(); renderProfile(); toast("Cover removed.");
+});
+$("addTeacher").addEventListener("click",function(){ teacherForm(null); });
+function teacherForm(existing){
+  var v=existing||{name:"",subject:"",phone:""};
+  openForm(existing?"Edit teacher":"Add teacher",[
+    {key:"name",label:"Teacher name",placeholder:"e.g. Miss Sara Khan"},
+    {key:"subject",label:"Subjects",placeholder:"e.g. English & Biology"},
+    {key:"phone",label:"Phone",type:"tel"}
+  ],v, existing?"Save changes":"Add teacher", function(out){
+    if(!out.name){ toast("Please write the teacher name."); return false; }
+    if(existing){ Object.assign(existing,out); toast("Teacher updated."); }
+    else{ out.id=uid(); state.profile.teachers.push(out); toast("Teacher added."); }
+    save(); renderAll();
+  });
+}
+
+$("addStudent").addEventListener("click",function(){ studentForm(null); });
+$("studentSearch").addEventListener("input",renderStudents);
+$("studentBatchFilter").addEventListener("change",renderStudents);
+$("addBatch").addEventListener("click",function(){ batchForm(null); });
+$("addSlot").addEventListener("click",function(){ slotForm(null); });
+$("attDate").addEventListener("change",renderAttendance);
+$("attBatchFilter").addEventListener("change",renderAttendance);
+$("markAllPresent").addEventListener("click",function(){
+  var date=$("attDate").value; if(!date){ toast("Pick a date first."); return; }
+  state.attendance[date]=state.attendance[date]||{};
+  attStudents().forEach(function(s){ state.attendance[date][s.id]="present"; });
+  save(); renderAll(); toast("All marked present for "+date+".");
+});
+$("clearAttendance").addEventListener("click",function(){
+  var date=$("attDate").value;
+  if(!state.attendance[date]){ toast("No attendance saved for this day."); return; }
+  openConfirm("Delete attendance?","Attendance for "+date+" will be deleted from this trial.","Delete",function(){
+    delete state.attendance[date]; save(); renderAll(); toast("Attendance deleted.");
+  });
+});
+
+document.addEventListener("click",function(e){
+  var el=e.target.closest("[data-edit-student],[data-del-student],[data-edit-batch],[data-del-batch],"+
+    "[data-edit-slot],[data-del-slot],[data-add-slot-day],[data-toggle-holiday],"+
+    "[data-edit-teacher],[data-del-teacher],[data-mark],[data-open-att],[data-del-att]");
+  if(!el) return;
+  var d=el.dataset;
+  function find(arr,id){ return arr.filter(function(x){return x.id===id;})[0]; }
+  if(d.editStudent) studentForm(find(state.students,d.editStudent));
+  else if(d.delStudent){
+    var s=find(state.students,d.delStudent);
+    openConfirm("Delete student?",s.name+" will be removed from this trial.","Delete",function(){
+      state.students=state.students.filter(function(x){return x.id!==s.id;});
+      save(); renderAll(); toast("Student deleted.");
+    });
+  }
+  else if(d.editBatch) batchForm(find(state.batches,d.editBatch));
+  else if(d.delBatch){
+    var b=find(state.batches,d.delBatch);
+    var n=state.students.filter(function(x){return x.batchId===b.id;}).length;
+    openConfirm("Delete batch?",b.name+" will be deleted."+(n?" Its "+n+" students will show as “No batch” until you edit them.":""),
+      "Delete",function(){
+        state.batches=state.batches.filter(function(x){return x.id!==b.id;});
+        state.schedule=state.schedule.filter(function(x){return x.batchId!==b.id;});
+        save(); renderAll(); toast("Batch deleted.");
+      });
+  }
+  else if(d.editSlot) slotForm(find(state.schedule,d.editSlot));
+  else if(d.delSlot){
+    var sl=find(state.schedule,d.delSlot);
+    openConfirm("Delete class?",sl.subject+" on "+sl.day+" will be removed from the schedule.","Delete",function(){
+      state.schedule=state.schedule.filter(function(x){return x.id!==sl.id;});
+      save(); renderAll(); toast("Class deleted.");
+    });
+  }
+  else if(d.addSlotDay) slotForm(null,d.addSlotDay);
+  else if(d.toggleHoliday){
+    if(state.holidays[d.toggleHoliday]){ delete state.holidays[d.toggleHoliday]; toast(d.toggleHoliday+" is a working day now."); }
+    else{ state.holidays[d.toggleHoliday]=true; toast(d.toggleHoliday+" marked as holiday."); }
+    save(); renderAll();
+  }
+  else if(d.editTeacher) teacherForm(find(state.profile.teachers,d.editTeacher));
+  else if(d.delTeacher){
+    var t=find(state.profile.teachers,d.delTeacher);
+    openConfirm("Delete teacher?",t.name+" will be removed from the header.","Delete",function(){
+      state.profile.teachers=state.profile.teachers.filter(function(x){return x.id!==t.id;});
+      save(); renderAll(); toast("Teacher deleted.");
+    });
+  }
+  else if(d.mark){
+    var parts=d.mark.split(":"), sid=parts[0], val=parts[1], date=$("attDate").value;
+    if(!date){ toast("Pick a date first."); return; }
+    state.attendance[date]=state.attendance[date]||{};
+    if(state.attendance[date][sid]===val) delete state.attendance[date][sid];
+    else state.attendance[date][sid]=val;
+    if(!Object.keys(state.attendance[date]).length) delete state.attendance[date];
+    save(); renderAll();
+  }
+  else if(d.openAtt){ $("attDate").value=d.openAtt; renderAttendance(); window.scrollTo({top:0,behavior:"smooth"}); }
+  else if(d.delAtt){
+    openConfirm("Delete attendance?","Attendance for "+d.delAtt+" will be deleted.","Delete",function(){
+      delete state.attendance[d.delAtt]; save(); renderAll(); toast("Attendance deleted.");
+    });
+  }
+});
+
+/* Tabs */
+document.querySelectorAll(".tab").forEach(function(tab){
+  tab.addEventListener("click",function(){
+    document.querySelectorAll(".tab").forEach(function(t){ t.setAttribute("aria-selected","false"); });
+    tab.setAttribute("aria-selected","true");
+    ["students","schedule","attendance"].forEach(function(name){
+      $("tab-"+name).hidden = name!==tab.dataset.tab;
+    });
+  });
+});
+
+/* Download this free trial as one offline file */
+function downloadTrial(){
+  var html="<!doctype html>\n"+document.documentElement.outerHTML;
+  var blob=new Blob([html],{type:"text/html"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="tuition-coaching-trial.html";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
+  toast("Trial file downloaded — it works offline, no internet needed.");
+}
+$("downloadTrial").addEventListener("click",downloadTrial);
+$("downloadTrial2").addEventListener("click",downloadTrial);
+$("resetDemo").addEventListener("click",function(){
+  openConfirm("Reset sample data?","All your trial changes (name, logo, students, attendance) will go back to the original sample.","Reset",function(){
+    state=defaults(); save(); renderAll(); toast("Sample data restored.");
+  });
+});
+
+/* Init */
+(function(){
+  var now=new Date();
+  var iso=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+  $("attDate").value=iso;
+  renderAll();
+})();
+})();
+</script>
+</body>
+</html>
