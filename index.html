@@ -75,8 +75,7 @@ button.stat{text-align:left;cursor:pointer;font:inherit;color:inherit;width:100%
 .logo-btn{width:34px;height:34px;min-height:34px;border-radius:50%;border:2px solid #fff;
   background:#0b5d3b;color:#fff;font-size:15px;line-height:1;padding:0;box-shadow:var(--shadow)}
 .logo-btn.del{background:#b3261e}
-.logo-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px}
-.logo-size{background:var(--chip);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
+.logo-size-note{font-size:12px;color:var(--muted);margin-top:18px;text-align:left}
 .teachers{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:14px}
 .teacher{border:1px solid var(--line);border-radius:12px;padding:11px 13px}
 .teacher b{display:block;font-size:15px}
@@ -215,12 +214,7 @@ section[hidden]{display:none}
         <div class="meta" id="pMeta"></div>
       </div>
     </div>
-    <div class="logo-tools">
-      <span class="logo-size">Logo size: 800 × 800 px</span>
-      <button class="btn secondary small" id="logoUploadBtn" type="button">⬆ Upload logo</button>
-      <button class="btn secondary small" id="logoEditBtn" type="button">✏️ Edit</button>
-      <button class="btn danger small" id="logoDeleteBtn" type="button">🗑 Delete</button>
-    </div>
+    <div class="logo-size-note">800 × 800 px</div>
     <div class="teachers" id="teacherCards"></div>
     <div style="margin-top:10px"><button class="btn secondary small" id="addTeacher2" type="button">+ Add teacher</button>
     <span class="hint" style="margin-left:6px">More teachers? Add as many as you like — new cards appear below in the next row.</span></div>
@@ -733,7 +727,6 @@ function deleteLogo(){
   toast("Logo deleted. Upload your own 800 × 800 logo to try it.");
 }
 $("removeLogo").addEventListener("click",deleteLogo);
-$("logoDeleteBtn").addEventListener("click",deleteLogo);
 function pickImage(maxSize,cb){
   var input=document.createElement("input");
   input.type="file"; input.accept="image/*"; input.style.display="none";
@@ -749,14 +742,9 @@ function uploadLogo(){ pickImage(800,function(data){
   state.profile.logo=data; save(); renderProfile(); toast("Logo updated. Looks like your own page now!"); }); }
 function uploadCover(){ pickImage(1600,function(data){
   state.profile.cover=data; save(); renderProfile(); toast("Cover photo updated."); }); }
-$("logoUploadBtn").addEventListener("click",uploadLogo);
 $("logoUploadBtn2").addEventListener("click",uploadLogo);
 $("logoDeleteBtn2").addEventListener("click",deleteLogo);
 $("logoEditBtn2").addEventListener("click",function(){
-  var ed=$("editor"); ed.hidden=false;
-  ed.scrollIntoView({behavior:"smooth",block:"start"});
-});
-$("logoEditBtn").addEventListener("click",function(){
   var ed=$("editor"); ed.hidden=false;
   ed.scrollIntoView({behavior:"smooth",block:"start"});
 });
